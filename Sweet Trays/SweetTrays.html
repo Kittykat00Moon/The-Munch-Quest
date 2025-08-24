@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta name="description" content="Hand-packed snack trays for any occasion. Movie nights, self-care, gifting — The Munch Quest has a tray for every vibe." />
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Munch Quest</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Quicksand:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .tray h3 {
+        font-size: 1.3rem;
+      }
+
+      nav a {
+        display: block;
+        margin: 0.5rem 0;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background-color: #0b0b0b;
+      color: #f2f2f2;
+      line-height: 1.6;
+    }
+
+    header {
+      background: url('https://www.transparenttextures.com/patterns/stardust.png') repeat,
+        linear-gradient(to right, #101010, #1a1a1a);
+      padding: 3rem 2rem;
+      text-align: center;
+      background-size: cover;
+    }
+
+    header h1 {
+      font-family: 'Cinzel', serif;
+      margin-bottom: 1rem;
+      font-size: 3rem;
+      color: #f2f2f2;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px #ffffff88;
+    }
+
+    header p {
+      max-width: 800px;
+      margin: auto;
+      color: #ccc;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      background-color: rgba(23, 23, 23, 0.95);
+      backdrop-filter: blur(4px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      padding: 1rem 0;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+   .nav-toggle {
+  display: none; /* show only on mobile */
+  cursor: pointer;
+  width: 30px;
+  height: 22px;
+  position: relative;
+  margin: 0 auto 0.8rem;
+}
+
+.nav-toggle span {
+  background: #a9dcff;
+  position: absolute;
+  height: 4px;
+  width: 100%;
+  border-radius: 2px;
+  left: 0;
+  transition: all 0.3s ease;
+}
+
+.nav-toggle span:nth-child(1) {
+  top: 0;
+}
+
+.nav-toggle span:nth-child(2) {
+  top: 9px;
+}
+
+.nav-toggle span:nth-child(3) {
+  bottom: 0;
+}
+
+/* Toggle animation when active */
+.nav-toggle.active span:nth-child(1) {
+  transform: rotate(45deg);
+  top: 9px;
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg);
+  bottom: 9px;
+}
+
+/* Show toggle on mobile */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+}
+
+
+    /* Nav links default */
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      transition: max-height 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* Nav links a */
+    .nav-links a {
+      color: #c3baff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+      padding: 0.5rem 1rem;
+      font-family: 'Quicksand', sans-serif;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      color: #a9dcff;
+    }
+
+    /* Mobile styles */
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        max-height: 0;
+      }
+
+      .nav-links.show {
+        max-height: 500px;
+      }
+
+      .nav-links a {
+        padding: 1rem 0;
+        font-size: 1.2rem;
+        margin: 0 auto;
+        max-width: 200px;
+        display: block;
+      }
+
+      nav {
+        padding: 1rem 0.5rem;
+      }
+
+
+.nav-links {
+  max-height: 0;
+  transition: max-height 0.4s ease-in-out;
+}
+
+
+    }
+
+    section {
+      padding: 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .tray {
+      margin-bottom: 2rem;
+      padding: 1.2rem;
+      border-radius: 10px;
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid #555;
+
+      /* Initial state for reveal */
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+
+    /* When in view */
+    .tray.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tray h3 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      color: #d8d8ff;
+    }
+
+    .tray:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+
+    .tray:hover .details {
+      opacity: 1;
+      max-height: 200px;
+    }
+
+    .details {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.5s ease;
+      font-size: 0.95rem;
+      color: #e0e0e0;
+    }
+
+    .movie {
+      background: linear-gradient(to right, #000000, #8b0000);
+    }
+
+    .charcuterie {
+      background: linear-gradient(to right, #000000, #cd853f);
+    }
+
+    .gummy {
+      background: linear-gradient(to right, #000000, #222, #8e44ad, #f39c12);
+    }
+
+    .health {
+      background: linear-gradient(to right, #000000, #2e8b57, #228b22);
+    }
+
+    .bougie {
+      background: linear-gradient(90deg, #000000 0%, #d4af37 100%);
+      box-shadow: 0 0 12px #d4af37cc;
+    }
+
+    .sour {
+      background: linear-gradient(90deg, #000000 0%, #d94e1f 100%);
+      box-shadow: 0 0 10px #d94e1faa;
+    }
+
+    .marshmallow {
+      background: linear-gradient(90deg, #000000 0%, #f8e1f4 100%);
+      color: #2d2d2d;
+      box-shadow: 0 0 12px #f8e1f4cc;
+    }
+
+    .chocolate-bar {
+      background: linear-gradient(90deg, #000000 0%, #3e2723 100%);
+      box-shadow: 0 0 12px #3e2723cc;
+    }
+
+    .monochrome {
+      background: linear-gradient(90deg, #000000 0%, #555555 100%);
+      box-shadow: 0 0 10px #555555aa;
+    }
+
+    .order-btn {
+      display: inline-block;
+      background-color: #8e8eff;
+      color: #0e0e0e;
+      padding: 10px 20px;
+      margin-top: 1rem;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+    }
+
+   .order-btn:hover {
+  background-color: #a9dcff;
+  box-shadow: 0 0 10px #a9dcff99;
+}
+
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    .highlight {
+      color: #a9dcff;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: #e0e0e0;
+    }
+
+    ol,
+    ul {
+      padding-left: 1.5rem;
+    }
+
+    /* Fade in sections */
+    section.fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    section.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+#gallery {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px rgba(255, 255, 255, 0.2);
+}
+
+.gallery-grid img {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.tray.limited {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 15px #ffd700aa;
+}
+
+.tray .badge {
+  position: absolute;
+  top: 10px;
+  right: -35px;
+  background: #ffd700;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 5px 40px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px #ffd700cc;
+  letter-spacing: 1px;
+}
+
+#kitten {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 120px;
+  height: auto;
+  z-index: 9999;
+  cursor: pointer;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+#kitten img {
+  width: 100%;
+  height: auto;
+}
+
+/* Breathing effect */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+#kitten img:hover {
+  transform: scale(1.15);
+}
+
+
+
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>The Munch Quest</h1>
+    <p>
+      Every tray tells a story — a sidekick for movie nights with the boys, gift for a special lady, beach days with 
+      friends, gaming marathons, board game brawls, or self-care pamper days. These hand-packed snack trays are deliciously
+      portable and made to go anywhere — no spills, no mess, no fuss. Pick your vibe, and let the mystery entice you!
+    </p>
+  </header>
+
+  <nav id="navBar">
+    <div class="nav-toggle" id="navToggle" aria-label="Toggle menu" role="button" tabindex="0">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#trays">Tray Themes</a>
+      <a href="#how">How It Works</a>
+      <a href="#pickup">Pickup & Delivery</a>
+      <a href="#order">Order</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+  </nav>
+
+  <section id="trays">
+    <h2>Tray Themes</h2>
+
+    <div class="tray movie">
+      <h3>🎬 Movie Night Tray</h3>
+      <p>Lights, camera, snacktion!</p>
+      <p><span class="highlight">From R150</span></p>
+      <div class="details">
+        Possible contents: Popcorn, fizzers, sour worms, chips, jelly tots, Astros, mini chocolate bars.
+      </div>
+    </div>
+
+    <div class="tray gummy">
+      <h3>🍉 Gummy Galaxy</h3>
+
+      <p>Sugar rush in every colour of the candy rainbow.</p>
+      <p><span class="highlight">From R130</span></p>
+      <div class="details">
+        Possible contents: Gummy bears, jelly rings, fizzy cola bottles, gummy snakes, wine gums, jelly tots.
+      </div>
+    </div>
+
+    <div class="tray health">
+      <h3>🌱 Health Hero Tray</h3>
+      <p>Snack fuel for the road less travelled.</p>
+      <p><span class="highlight">From R160</span></p>
+      <div class="details">
+        Possible contents: Dried mango, trail mix, almonds, coconut flakes, seed bars, energy balls.
+      </div>
+    </div>
+
+    <div class="tray" style="background: linear-gradient(to right, #000000, #b14d7a);">
+      <h3>💖 Comfort Kit </h3>
+      <p>All the warm fuzzy snacks for that me-time pamper day.</p>
+      <p><span class="highlight">From R120</span></p>
+      <div class="details">
+        Possible contents: Chocolate, herbal tea, marshmallows, cookies, lip balm, mints, tissues.
+      </div>
+    </div>
+
+    <div class="tray" style="background: linear-gradient(to right, #000000,#FFDAB9);">
+      <h3> 💎 Bougie Spoils </h3>
+      <p>For those who want to indulge.</p>
+      <p><span class="highlight">From R250</span></p>
+      <div class="details">
+        Possible contents: Lindt, Ferrero Rocher, premium nuts and chocolates.
+      </div>
+    </div>
+
+    <div class="tray" style="background: linear-gradient(to right, #000000, #FFFF00);">
+      <h3> 🍋 Power Sour Tray </h3>
+      <p>Power up with sour candies for the bold adventurer. Mouth watering goodness, literally!.</p>
+      <p><span class="highlight">From R140</span></p>
+      <div class="details">
+        Possible contents: Sour belts, fizzy balls, sour jelly beans, sour worms.
+      </div>
+    </div>
+
+   <div class="tray" style="background: linear-gradient(to right, #000000, #EE82EE);">
+  <h3> ☁ Fluffy Pillow Bites </h3>
+  <p>Fluffy, sweet, and light marshmallows — a soft landing after a tough day.</p>
+  <p><span class="highlight">From R100</span></p>
+  <div class="details">
+  Possible contents: Mini Marshmallows, Mallow Hearts, Coconut Marshmallows, Candy coated Marshmallows
+  </div>
+</div>
+
+<div class="tray" style="background: linear-gradient(to right, #000000, #BC8F8F);">
+  <h3> 🍫 Cocoa Heaven </h3>
+  <p>A selection of classic and artisan chocolate bars, perfect for the chocoholic explorer.</p>
+  <p><span class="highlight">From R190</span></p>
+  <div class="details">
+  Possible contents: Twix, Snickers, KitKat, Lunch Bar, Aero, Dairy Milk.
+  </div>
+</div>
+
+<div class="tray" style="background: linear-gradient(to right, #000000,#008080, #66CDAA);">
+  <h3> 🎨 Monochrome Magic </h3>
+  <p>Choose your color, and all treats will match — a visual and tasty harmony for the discerning player.</p>
+  <p><span class="highlight">From R200</span></p>
+  <div class="details">
+  Possible contents: Anything from chocolates, gummies, mallows, candy coated sweets, mentos, the possibilities are endless.
+  </div>
+    </div>
+  </section>
+
+<section id="limited">
+  <h2>🌙 Limited Edition Trays</h2>
+  <p>Special drops you won’t always find — themed trays with unique snacks. Once they’re gone, they’re gone!</p>
+  
+<div class="tray limited">
+  <span class="badge">LIMITED</span>
+  <h3>🦇 Gotham Puddin Tray (Batman Edition)</h3>
+  <p>Dark and bold with a splash of yellow — justice has never tasted this sweet.</p>
+  <p><span class="highlight">From R180</span></p>
+  <div class="details">
+    Possible contents: Dark chocolate, yellow gummies, black licorice, popcorn, mini chocolate bars.
+  </div>
+</div>
+
+<div class="tray limited">
+  <span class="badge">LIMITED</span>
+  <h3>🏮 Asian Persuation</h3>
+  <p>A taste of Korea in a tray — perfect for K-drama nights.</p>
+  <p><span class="highlight">From R220</span></p>
+  <div class="details">
+    Possible contents: Pepero sticks, Choco Pies, Honey Butter Chips, Korean candy, soda gummies.
+  </div>
+</div>
+</section>
+
+
+
+  <section id="how">
+        <h2>📜 How It Works</h2>
+    <ol>
+      <li>Click the order form and choose your tray + pickup option.</li>
+      <li>Receive payment details via WhatsApp/email.</li>
+      <li>Collect at your selected pickup point or request a PUDO Locker.</li>
+      <li>Snack, share, love it — repeat 💫</li>
+</ol>
+  </section>
+
+  <section id="pickup">
+   <h2>📍 Pickup & Delivery</h2>
+    <ul>
+      <li><strong>Somerset Mall:</strong> Free collection on off weekends</li>
+      <li><strong>Stellenbosch Square:</strong> Pickup on working weekends</li>
+      <li><strong>PUDO Delivery:</strong> R60 (dry-safe trays only)</li>
+      <li><strong>Tray Return:</strong> Bring it back for R20 off next order</li>
+    </ul>
+  </section>
+
+  <section id="order">
+      <h2>📦 Place Your Order</h2>
+    <p>Click below to fill out the Google Form. You’ll receive a response within 24 hours.</p>
+    <a class="order-btn" href="https://forms.gle/8gZwurMjRq4yEVAt5" target="_blank">Order Now</a>
+  </section>
+
+<section id="gallery">
+  <h2>📸 Gallery</h2>
+  <p style="text-align:center;">A sneak peek at some of our mystery trays in the wild.</p>
+  <div class="gallery-grid">
+    <img src="images/Movie.png" alt="Movie Tray">
+    <img src="images/Gummy.png" alt="Gummy Tray">
+    <img src="images/Health.png" alt="Health Tray">
+    <img src="images/Sour.png" alt="Sour Tray">
+    <img src="images/Marshmallow.png" alt="Marshmallow Tray">
+    <img src="images/Chocolate.png" alt="Chocolate Tray">
+  </div>
+    <p> Images are AI generated, product photos loading... </p>
+</section>
+
+
+  <footer>
+    &copy; 2025 The Munch Codex. All rights reserved.
+  </footer>
+
+<!-- Your kitten & audio -->
+<div id="kitten">
+  <img src="images/moon.png" alt="Cute black kitten mascot">
+</div>
+<audio id="meow-sound" src="sounds/meow.wav" preload="auto"></audio>
+<audio id="chirp-sound" src="sounds/chirp.wav" preload="auto"></audio>
+<audio id="purr-sound" src="sounds/purr.wav" preload="auto"></audio>
+
+  <script>
+    // Nav toggle script
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+
+    // Scroll reveal effect for .tray elements
+    function reveal() {
+      const reveals = document.querySelectorAll('.tray');
+
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const revealPoint = 150;
+
+        if (elementTop < windowHeight - revealPoint) {
+          reveals[i].classList.add('reveal');
+        } else {
+          reveals[i].classList.remove('reveal');
+        }
+      }
+    }
+
+    window.addEventListener('scroll', reveal);
+    window.addEventListener('load', reveal);
+
+
+  const kitten = document.getElementById("kitten");
+  const meow = document.getElementById("meow-sound");
+  const chirp = document.getElementById("chirp-sound");
+  const purr = document.getElementById("purr-sound");
+
+kitten.addEventListener("click", () => {
+  const rand = Math.random();
+  if (rand < 0.33) {
+    meow.currentTime = 0;
+    meow.play();
+  } else if (rand < 0.66) {
+    chirp.currentTime = 0;
+    chirp.play();
+  } else {
+    purr.currentTime = 0;
+    purr.play();
+  }
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
